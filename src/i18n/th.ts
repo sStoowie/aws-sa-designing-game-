@@ -1,0 +1,17 @@
+export const th = {
+  appName:'AWS SA Design Lab', tagline:'ฝึกคิดแบบ Solutions Architect ผ่านการลงมือวาดจริง',
+  nav:{home:'หน้าแรก',history:'ประวัติ',dark:'โหมดมืด',light:'โหมดสว่าง'},
+  modes:{tutorial:'ฝึก',easy:'ง่าย',medium:'กลาง',hard:'ยาก',extreme:'โหด'},
+  modeHelp:{tutorial:'มีโค้ชช่วยทีละขั้น ไม่มีสกอร์',easy:'มีโครงให้ Palette เล็ก และ Hint ฟรี',medium:'Palette เต็ม วัดตำแหน่ง Hint -0.5',hard:'เริ่มจากศูนย์ วัด properties เวลา 25 นาที',extreme:'เวลา 15 นาที ไม่มี Hint และมีโจทย์เปลี่ยนกลางเกม'},
+  home:{chooseMode:'เลือกโหมด',lessons:'บทเรียนสำหรับมือใหม่',cases:'เคสลูกค้า',locked:'เรียนบทที่ 2 ให้จบก่อน',best:'สกอร์สูงสุด',never:'ยังไม่เคยเล่น',start:'เริ่มดีไซน์',minutes:'นาที'},
+  brief:{title:'โจทย์ลูกค้า',profile:'ลูกค้า',persona:'คนที่เราคุยด้วย',pain:'ปัญหาที่เจอ',spec:'ข้อมูลตัวเลข',unknown:'ข้อมูลที่ลูกค้าไม่ได้บอก',assume:'ให้ตั้งสมมติฐานที่สมเหตุผลและเขียนไว้ด้านล่าง'},
+  canvas:{palette:'AWS services',search:'ค้นหา service…',properties:'Properties',nothing:'เลือกกล่องหรือ service เพื่อแก้ค่า',assumptions:'Assumptions & trade-offs',assumptionPlaceholder:'• สมมติว่า…\n• เลือก… เพราะ…\n• แลกกับ…',submit:'Submit ดีไซน์',hint:'Hint',templates:'Layout templates',autoCidr:'ใส่ CIDR ให้อัตโนมัติ',clear:'Clear',autoLayout:'Auto-layout',exportJson:'Export JSON',importJson:'Import JSON',exportPng:'Export PNG',legend:'Legend',title:'Architecture diagram',author:'ผู้เขียน: tevw',version:'v1.0',illegal:'วางผิดตำแหน่ง',cidrInvalid:'CIDR ไม่ถูกต้อง ตัวอย่าง 10.0.1.0/24',emptyAssumption:'โหมดนี้ต้องเขียนอย่างน้อย 3 ข้อ'},
+  feedback:{title:'ผลการออกแบบ',score:'สกอร์',pass:'ผ่าน',fail:'ไม่ผ่าน — ทำใหม่',sa:'ระดับ SA ตัวจริง',what:'ผิดอะไร',why:'ทำไมสำคัญกับลูกค้ารายนี้',fix:'SA ตัวจริงจะแก้ยังไง',retry:'ลองใหม่',solution:'ดูเฉลย',back:'กลับหน้าแรก',player:'ดีไซน์ของคุณ',model:'เฉลยตัวอย่าง',missing:'สีแดง = สิ่งที่ขาด',extra:'สีเหลือง = สิ่งที่ไม่จำเป็น'},
+  tutorial:{coach:'โค้ชมือใหม่',next:'ทำตามขั้นตอนบน canvas แล้วจะไปต่อได้เอง',wrong:'ยังไม่ใช่จุดนี้ ลองดู item ที่มีกรอบสีส้ม',done:'เยี่ยม! จบบทเรียนแล้ว',learned:'Services ที่ได้รู้จัก',quiz:'คำถามท้ายบท',continue:'จบบทเรียน',answer:'ตรวจคำตอบ'},
+  timer:{remaining:'เหลือเวลา',up:'หมดเวลา ระบบจะตรวจดีไซน์ที่มีอยู่'},
+  severity:{Critical:'Critical',Major:'Major',Minor:'Minor'},
+  tips:{multiAz:'Multi-AZ = มีดาต้าเบสสำรองอีกที่ ถ้าที่หลักพังจะสลับไปเอง',vpc:'VPC = เครือข่ายส่วนตัวของเราใน AWS',asg:'ASG = เพิ่มหรือลดจำนวนเซิร์ฟเวอร์ให้อัตโนมัติ',rto:'RTO = ยอมให้ระบบล่มได้นานเท่าไร',rpo:'RPO = ยอมให้ข้อมูลล่าสุดหายได้กี่นาที'},
+  toast:{saved:'เซฟอัตโนมัติแล้ว',imported:'Import สำเร็จ',badFile:'ไฟล์นี้ใช้ไม่ได้',confirmClear:'ล้าง canvas ทั้งหมดหรือไม่?',edgeLabel:'ชื่อเส้น เช่น HTTPS 443',edgeStyle:'ชนิดเส้น: request / replication / management',nodeLabel:'ชื่อที่แสดง'},
+  history:{title:'ประวัติการเล่น',empty:'ยังไม่มีประวัติ ลองเล่นเคสแรกก่อน',date:'วันที่',case:'เคส',mode:'โหมด',time:'เวลาที่ใช้',best:'ดีที่สุด'},
+  groupLabels:{cloud:'AWS Cloud',region:'Asia Pacific (Thailand) ap-southeast-7',vpc:'VPC',az:'Availability Zone',publicSubnet:'Public subnet',privateSubnet:'Private subnet',asg:'Auto Scaling group',sg:'Security group',onprem:'Corporate data center'},
+} as const
