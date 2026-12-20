@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
   ArrowUpRight, CheckCircle2, Clock, Cloud, Database, Flame, Gauge,
-  GraduationCap, Lock, Network, Play, School, ShieldCheck, Sparkles, Sprout, Trophy,
+  GraduationCap, Lock, Network, Play, School, Search, ShieldCheck, Sparkles, Sprout, Trophy,
 } from 'lucide-react'
 import { cases } from '../cases'
 import { lessons } from '../data/lessons'
@@ -37,7 +38,7 @@ export function Home() {
           <h1 className="hero-glow gradient-text max-w-3xl text-5xl font-black leading-[1.12] tracking-[-.035em]">{th.appName}</h1>
           <p className="mt-4 max-w-xl text-[15px] leading-7 text-slate-300">{th.tagline}</p>
           <div className="mt-7 flex flex-wrap gap-2">
-            {['React Flow canvas', '5 customer cases', 'Thai beginner friendly'].map(item => <span key={item} className="rounded-full border border-white/10 bg-white/[.07] px-3 py-1.5 text-[10px] font-semibold text-slate-300 backdrop-blur">✓ {item}</span>)}
+            {['React Flow canvas', `${cases.length} customer cases`, 'Thai beginner friendly'].map(item => <span key={item} className="rounded-full border border-white/10 bg-white/[.07] px-3 py-1.5 text-[10px] font-semibold text-slate-300 backdrop-blur">✓ {item}</span>)}
           </div>
         </div>
         <div className="relative mx-auto h-[220px] w-full max-w-[360px]">
@@ -110,20 +111,28 @@ function TutorialCards({ completedLessons, startLesson }: { completedLessons: st
 }
 
 function CaseCards({ mode, history, startCase }: { mode: Mode; history: ReturnType<typeof useGame.getState>['history']; startCase: ReturnType<typeof useGame.getState>['startCase'] }) {
+  const [query,setQuery]=useState('')
+  const [category,setCategory]=useState('ทั้งหมด')
+  const categories=['ทั้งหมด',...new Set(cases.flatMap(item=>item.tag.split(' · ')))]
+  const visible=cases.filter(item=>(category==='ทั้งหมด'||item.tag.includes(category))&&`${item.title} ${item.profile} ${item.tag}`.toLowerCase().includes(query.toLowerCase()))
   return <>
     <div className="mb-4 flex items-end justify-between">
-      <div><div className="section-kicker">Real-world scenarios</div><h2 className="text-2xl font-black tracking-tight">{th.home.cases}</h2></div>
+      <div><div className="section-kicker">Real-world scenarios · {cases.length} cases</div><h2 className="text-2xl font-black tracking-tight">{th.home.cases}</h2></div>
       <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-[10px] font-bold text-orange-700 dark:border-orange-800 dark:bg-orange-950 dark:text-orange-300">โหมด {th.modes[mode]}</span>
     </div>
+    <div className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/55 p-2.5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/50">
+      <label className="relative mr-1 w-64"><Search size={14} className="absolute left-3 top-2.5 text-slate-400"/><input className="input !py-2 pl-9" value={query} onChange={e=>setQuery(e.target.value)} placeholder="ค้นหาเคส เช่น Hybrid, DR…"/></label>
+      {categories.map(cat=><button key={cat} onClick={()=>setCategory(cat)} className={`rounded-full px-3 py-1.5 text-[10px] font-bold transition ${category===cat?'bg-slate-900 text-white shadow dark:bg-white dark:text-slate-900':'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>{cat}</button>)}
+    </div>
     <div className="grid grid-cols-2 gap-5">
-      {cases.map((item, index) => {
+      {visible.map((item, index) => {
         const scores = history.filter(h => h.caseId === item.id && h.mode === mode).map(h => h.score)
         const best = scores.length ? Math.max(...scores) : null
         return <button key={item.id} onClick={() => startCase(item.id, mode, mode === 'easy' ? skeleton() : mode === 'medium' ? mediumStart() : [])} className="card card-lift group relative overflow-hidden p-6 text-left hover:border-orange-300 dark:hover:border-orange-700">
           <div className={`absolute right-0 top-0 h-28 w-28 rounded-bl-[80px] opacity-[.08] ${index % 3 === 0 ? 'bg-orange-500' : index % 3 === 1 ? 'bg-violet-500' : 'bg-sky-500'}`}/>
           <div className="relative mb-4 flex items-center justify-between">
             <span className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[10px] font-bold text-orange-700 dark:border-orange-800 dark:bg-orange-950 dark:text-orange-300">{item.tag}</span>
-            <span className="flex items-center gap-1.5 text-xs font-medium text-slate-400"><Clock size={13}/>{item.time} นาที</span>
+            <span className="flex items-center gap-1.5 text-xs font-medium text-slate-400"><Clock size={13}/>{item.time}</span>
           </div>
           <h3 className="relative text-xl font-black leading-snug tracking-tight">{item.title}</h3>
           <p className="relative mt-2 line-clamp-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{item.profile}</p>
@@ -134,5 +143,6 @@ function CaseCards({ mode, history, startCase }: { mode: Mode; history: ReturnTy
         </button>
       })}
     </div>
+    {!visible.length&&<div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-sm text-slate-400">ไม่พบเคสที่ค้นหา</div>}
   </>
 }

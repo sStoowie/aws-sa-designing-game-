@@ -20,7 +20,6 @@ export function scoreDesign(spec:CaseSpec,mode:Mode,nodes:DesignNode[],edges:Des
   for(const issue of checkCidrs(nodes,spec.onPremCidr)){penalties+=.2*cfg.penaltyMultiplier;feedback.push(fb('Minor','CIDR มีปัญหา',issue.message,'ปรับช่วง CIDR ไม่ให้ทับกันและให้อยู่ใน VPC',-.2))}}
  const hintPenalty=(options.hints??0)*cfg.hintCost; penalties+=hintPenalty
  if(hintPenalty)feedback.push(fb('Minor',`ใช้ Hint ${(options.hints??0)} ครั้ง`,`โหมด ${mode} หัก ${cfg.hintCost} คะแนนต่อ Hint`,'ลองอ่าน pain point และวาด request flow ก่อนเปิด Hint',-hintPenalty))
- if(mode==='hard'&&(options.secondsLeft??0)>300){earned+=.2;possible+=.2}
  const raw=possible?earned/possible*10:0;const score=Math.max(0,Math.min(10,Math.round((raw-penalties)*10)/10));const order={Critical:0,Major:1,Minor:2};feedback.sort((a,b)=>order[a.severity]-order[b.severity])
  return {score,passed:score>=7,badge:score>=9?'ระดับ SA ตัวจริง':undefined,feedback,earned,possible}
 }

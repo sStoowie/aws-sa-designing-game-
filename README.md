@@ -1,6 +1,6 @@
 # AWS SA Design Lab
 
-เกมเว็บภาษาไทยสำหรับฝึกออกแบบ AWS architecture ตั้งแต่มือใหม่จนถึงโจทย์จับเวลา ทำงานใน browser ทั้งหมด ไม่มี backend, login หรือ runtime API
+เกมเว็บภาษาไทยสำหรับฝึกออกแบบ AWS architecture ตั้งแต่มือใหม่ถึงโจทย์หน้างานจริงแบบ hybrid ทำงานใน browser ทั้งหมด ไม่มี timer, backend, login หรือ runtime API
 
 ## รันในเครื่อง
 
@@ -14,7 +14,7 @@ npm run dev
 ## เนื้อหา
 
 - Tutorial 3 บท: static website, single web server, high availability
-- เคสลูกค้า 5 เคส เล่นได้ใน Easy, Medium, Hard และ Extreme
+- เคสลูกค้า 17 เคส ครอบคลุม first call, on-prem, hybrid, migration, networking, containers, analytics, security, DR, IoT, PDPA และ serverless เล่นได้ใน Easy, Medium, Hard และ Extreme
 - React Flow canvas, nested AWS groups, properties, undo/redo, autosave, JSON import/export และ PNG export
 - deterministic scoring พร้อม severity, feedback, CIDR checks และเฉลยเทียบสองฝั่ง
 - dark mode และ history เก็บใน `localStorage`
@@ -54,7 +54,7 @@ Scoring engine อยู่ใน `src/scoring/` และไม่อ่าน 
 | Tutorial | ว่าง + coach | ฟรี | ไม่คิด | ไม่คิด | ไม่มี | ไม่มี |
 | Easy | skeleton | ฟรี | ไม่คิด | ไม่คิด | ไม่มี | ×0.5 |
 | Medium | Region + VPC | -0.5 | คิด | ไม่คิด | ไม่มี | ×1 |
-| Hard | ว่าง | -1, สูงสุด 2 | คิด | คิด | 25 นาที | ×1 |
-| Extreme | ว่าง | ไม่มี | คิด | คิด | 15 นาที | ×2 |
+| Hard | ว่าง | -1, สูงสุด 2 | คิด | คิด | ไม่มี | ×1 |
+| Extreme | ว่าง | ไม่มี | คิด | คิด | ไม่มี | ×2 |
 
 คะแนน requirement คำนวณเป็นสัดส่วน 0–10 แล้วหัก penalty จาก forbidden, service ที่ไม่ผูกกับ pain point, placement, CIDR และ Hint คะแนนถูก clamp ที่ 0–10 และปัดหนึ่งตำแหน่ง
