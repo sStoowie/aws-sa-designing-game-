@@ -14,7 +14,7 @@ npm run dev
 ## เนื้อหา
 
 - Tutorial 3 บท: static website, single web server, high availability
-- เคสลูกค้า 17 เคส ครอบคลุม first call, on-prem, hybrid, migration, networking, containers, analytics, security, DR, IoT, PDPA และ serverless เล่นได้ใน Easy, Medium, Hard และ Extreme
+- เคสลูกค้า 20 เคส แบ่งระดับตามความซับซ้อนของโจทย์จริง ครอบคลุมเว็บพื้นฐาน, database, first call, on-prem, hybrid, migration, networking, containers, analytics, security, DR, IoT, PDPA และ serverless
 - React Flow canvas, nested AWS groups, properties, undo/redo, autosave, JSON import/export และ PNG export
 - deterministic scoring พร้อม severity, feedback, CIDR checks และเฉลยเทียบสองฝั่ง
 - dark mode และ history เก็บใน `localStorage`
@@ -52,9 +52,9 @@ Scoring engine อยู่ใน `src/scoring/` และไม่อ่าน 
 | Mode | จุดเริ่ม | Hint | Placement | Properties | เวลา | penalty |
 |---|---|---:|---|---|---:|---:|
 | Tutorial | ว่าง + coach | ฟรี | ไม่คิด | ไม่คิด | ไม่มี | ไม่มี |
-| Easy | skeleton | ฟรี | ไม่คิด | ไม่คิด | ไม่มี | ×0.5 |
-| Medium | Region + VPC | -0.5 | คิด | ไม่คิด | ไม่มี | ×1 |
-| Hard | ว่าง | -1, สูงสุด 2 | คิด | คิด | ไม่มี | ×1 |
-| Extreme | ว่าง | ไม่มี | คิด | คิด | ไม่มี | ×2 |
+| Easy | เคสพื้นฐาน + skeleton เมื่อจำเป็น | ฟรี | คิด | ตามโจทย์ | ไม่มี | ×1 |
+| Medium | เคส scale/serverless/container | ฟรี | คิด | ตามโจทย์ | ไม่มี | ×1 |
+| Hard | เคส migration/hybrid/DR | ฟรี | คิด | ตามโจทย์ | ไม่มี | ×1 |
+| Extreme | เคสองค์กรซับซ้อนและข้อมูลไม่ครบ | ฟรี | คิด | ตามโจทย์ | ไม่มี | ×1 |
 
 คะแนน requirement คำนวณเป็นสัดส่วน 0–10 แล้วหัก penalty จาก forbidden, service ที่ไม่ผูกกับ pain point, placement, CIDR และ Hint คะแนนถูก clamp ที่ 0–10 และปัดหนึ่งตำแหน่ง

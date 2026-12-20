@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo,useState } from 'react'
 import { Background,Controls,ReactFlow,ReactFlowProvider } from '@xyflow/react'
 import { AlertTriangle,CheckCircle2,RotateCcw,XCircle } from 'lucide-react'
 import type { CaseSpec,DesignEdge,DesignNode,ScoreResult } from '../types'
@@ -11,16 +11,14 @@ export function Feedback({result,spec,nodes,edges,onRetry,onSolution,onHome}:{re
 }
 
 export function Solution({spec,playerNodes,playerEdges,onClose}:{spec:CaseSpec;playerNodes:DesignNode[];playerEdges:DesignEdge[];onClose:()=>void}){
- const model=useMemo(()=>modelDiagram(spec.modelServices,spec.modelEdges),[spec.id])
+ const [compare,setCompare]=useState(false)
+ const model=useMemo(()=>modelDiagram(spec.modelServices,spec.modelEdges,spec.modelLayout),[spec.id])
  const expected=new Set(spec.modelServices),actual=new Set(playerNodes.map(n=>n.data.serviceId))
  const pnodes=useMemo(()=>playerNodes.map(n=>!expected.has(n.data.serviceId)&&!['cloud','region','vpc','az','publicSubnet','privateSubnet','asg','sg'].includes(n.data.serviceId)?{...n,style:{...n.style,boxShadow:'0 0 0 5px #facc15'}}:n),[playerNodes,spec.id])
  const mnodes=useMemo(()=>model.nodes.map(n=>!actual.has(n.data.serviceId)?{...n,style:{...n.style,boxShadow:'0 0 0 5px #ef4444'}}:n),[model,playerNodes])
  return <div data-testid="solution-modal" className="fixed inset-0 z-[60] bg-slate-950/95 p-5 backdrop-blur-sm">
-  <div className="mb-3 flex h-10 items-center text-white"><h2 className="truncate text-xl font-black">{th.feedback.solution}: {spec.title}</h2><div className="ml-auto flex shrink-0 items-center gap-4 text-xs"><span className="text-red-300">{th.feedback.missing}</span><span className="text-yellow-300">{th.feedback.extra}</span><button className="btn-secondary" onClick={onClose}>ปิด</button></div></div>
-  <div className="grid h-[calc(100vh-76px)] min-h-0 grid-cols-2 gap-4">
-   <ReactFlowProvider><Diagram title={th.feedback.player} nodes={pnodes} edges={playerEdges}/></ReactFlowProvider>
-   <ReactFlowProvider><Diagram title={th.feedback.model} nodes={mnodes} edges={model.edges}/></ReactFlowProvider>
-  </div>
+  <div className="mb-3 flex h-10 items-center text-white"><h2 className="truncate text-xl font-black">{th.feedback.solution}: {spec.title}</h2><div className="ml-auto flex shrink-0 items-center gap-2 text-xs"><button className={`rounded-full px-3 py-2 font-bold ${!compare?'bg-orange-500 text-slate-950':'bg-white/10 text-white'}`} onClick={()=>setCompare(false)}>เฉลยเต็มจอ</button><button className={`rounded-full px-3 py-2 font-bold ${compare?'bg-orange-500 text-slate-950':'bg-white/10 text-white'}`} onClick={()=>setCompare(true)}>เทียบกับของคุณ</button><button className="btn-secondary ml-2" onClick={onClose}>ปิด</button></div></div>
+  {!compare?<div className="h-[calc(100vh-76px)] min-h-0"><ReactFlowProvider><Diagram title={`${th.feedback.model} · ${spec.modelServices.length} services`} nodes={mnodes} edges={model.edges}/></ReactFlowProvider></div>:<div className="grid h-[calc(100vh-76px)] min-h-0 grid-cols-2 gap-4"><ReactFlowProvider><Diagram title={`${th.feedback.player} · ${th.feedback.extra}`} nodes={pnodes} edges={playerEdges}/></ReactFlowProvider><ReactFlowProvider><Diagram title={`${th.feedback.model} · ${th.feedback.missing}`} nodes={mnodes} edges={model.edges}/></ReactFlowProvider></div>}
  </div>
 }
 

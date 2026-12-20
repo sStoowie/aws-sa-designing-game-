@@ -22,10 +22,30 @@ export function lesson2Start():DesignNode[]{
  return[cloud,region,vpc,az,pub,priv,igw]
 }
 export function autoCidr(nodes:DesignNode[]):DesignNode[]{let pub=0,priv=0;return nodes.map(n=>{let cidr=n.data.cidr;if(n.data.serviceId==='vpc')cidr='10.0.0.0/16';if(n.data.serviceId==='publicSubnet')cidr=`10.0.${++pub}.0/24`;if(n.data.serviceId==='privateSubnet')cidr=`10.0.${10+(++priv)}.0/24`;return{...n,data:{...n.data,cidr}}})}
-export function modelDiagram(services:string[],links:[string,string,string?][]):{nodes:DesignNode[];edges:DesignEdge[]}{
- const region=group('region',230,120,900,620,undefined,th.groupLabels.region),vpc=group('vpc',35,60,810,500,region.id,th.groupLabels.vpc),aza=group('az',25,55,365,390,vpc.id,'AZ a'),azb=group('az',420,55,365,390,vpc.id,'AZ b'),suba=group('privateSubnet',20,65,325,285,aza.id,th.groupLabels.privateSubnet),subb=group('privateSubnet',20,65,325,285,azb.id,th.groupLabels.privateSubnet)
- const base=[region,vpc,aza,azb,suba,subb];let actor=0,global=0,a=0,b=0
- const nodes=[...base,...services.map((id,i)=>{const def=serviceById[id],isActor=['users','mobile','admin','internet','onprem'].includes(id),isWork=['ec2','ecs','fargate','rds','aurora','elasticache'].includes(id),isEntry=['alb','nlb','nat','igw'].includes(id);if(id==='onprem')return group('onprem',15,130+(actor++)*150,190,120,undefined,'Corporate data center');if(isActor)return node(id,20,140+(actor++)*115,undefined,def?.name||id);if(isWork){const target=(i%2?subb:suba),slot=target===suba?a++:b++;return node(id,35+(slot%2)*150,70+Math.floor(slot/2)*120,target.id,def?.name||id)}if(isEntry)return node(id,90+(global++)*155,25,vpc.id,def?.name||id);return node(id,260+(global++%5)*165,20+Math.floor(global/5)*95,undefined,def?.name||id)})]
- const find=(id:string)=>nodes.find(n=>n.data.serviceId===id)
- const edges:DesignEdge[]=links.flatMap(([fromId,toId,label],i)=>{const from=find(fromId),to=find(toId);if(!from||!to)return[];return[{id:`me-${i}`,source:from.id,target:to.id,label:`${i+1}. ${label||''}`,type:'smoothstep',animated:false,markerEnd:{type:MarkerType.ArrowClosed},data:{step:i+1,style:'request' as const}}]});return{nodes,edges}
+export function modelDiagram(services:string[],links:[string,string,string?][],layout:'none'|'network'|'hybrid'='network'):{nodes:DesignNode[];edges:DesignEdge[]}{
+ if(layout==='none'){
+  const nodes=services.map((id,i)=>node(id,100+(i%4)*190,110+Math.floor(i/4)*145,undefined,serviceById[id]?.name||id))
+  return{nodes,edges:modelEdges(nodes,links)}
+ }
+ const region=group('region',250,80,1050,700,undefined,th.groupLabels.region),vpc=group('vpc',35,55,960,590,region.id,th.groupLabels.vpc)
+ const aza=group('az',25,55,440,480,vpc.id,'AZ a'),azb=group('az',495,55,440,480,vpc.id,'AZ b')
+ const puba=group('publicSubnet',15,55,410,150,aza.id,th.groupLabels.publicSubnet),pria=group('privateSubnet',15,240,410,200,aza.id,th.groupLabels.privateSubnet)
+ const pubb=group('publicSubnet',15,55,410,150,azb.id,th.groupLabels.publicSubnet),prib=group('privateSubnet',15,240,410,200,azb.id,th.groupLabels.privateSubnet)
+ const base=[region,vpc,aza,azb,puba,pria,pubb,prib],actors:string[]=['users','mobile','admin','internet'],workloads=new Set(['ec2','ecs','eks','fargate','rds','aurora','elasticache']),entries=new Set(['alb','nlb','nat'])
+ let actor=0,global=0,entry=0,work=0
+ const nodes=[...base,...services.map(id=>{
+  const label=serviceById[id]?.name||id
+  if(id==='onprem')return group('onprem',20,160,185,130,undefined,'Corporate data center')
+  if(actors.includes(id))return node(id,45,130+(actor++)*120,undefined,label)
+  if(id==='igw')return node(id,425,4,vpc.id,label)
+  if(entries.has(id)){const parent=entry++%2?puba:pubb;return node(id,45+(Math.floor(entry/2)%2)*155,55,parent.id,label)}
+  if(workloads.has(id)){const parent=work++%2?pria:prib;return node(id,45+(Math.floor(work/2)%2)*155,70,parent.id,label)}
+  return node(id,270+(global++%6)*155,5+Math.floor(global/6)*90,undefined,label)
+ })]
+ return{nodes,edges:modelEdges(nodes,links)}
+}
+function modelEdges(nodes:DesignNode[],links:[string,string,string?][]):DesignEdge[]{
+ const used=new Map<string,number>()
+ const pick=(id:string,role:string)=>{const found=nodes.filter(n=>n.data.serviceId===id);if(!found.length)return undefined;const key=`${role}:${id}`,index=used.get(key)||0;used.set(key,index+1);return found[index%found.length]}
+ return links.flatMap(([fromId,toId,label],i)=>{const from=pick(fromId,'from'),to=pick(toId,'to');if(!from||!to)return[];return[{id:`me-${i}`,source:from.id,target:to.id,label:`${i+1}. ${label||''}`,type:'smoothstep',animated:false,markerEnd:{type:MarkerType.ArrowClosed},data:{step:i+1,style:'request' as const}}]})
 }

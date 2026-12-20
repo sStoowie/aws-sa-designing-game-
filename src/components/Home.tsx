@@ -23,7 +23,7 @@ const modeTheme: Record<Mode, { icon: LucideIcon; color: string; iconBg: string;
 export function Home() {
   const { mode, history, completedLessons, startCase, startLesson } = useGame()
   const setMode = (m: Mode) => useGame.setState({ mode: m })
-  const easyLocked = !completedLessons.includes('lesson-2')
+  const easyLocked = false
 
   return <main className="relative mx-auto max-w-7xl px-8 pb-16 pt-8">
     <div className="pointer-events-none absolute -left-24 top-80 h-72 w-72 rounded-full bg-orange-300/10 blur-3xl"/>
@@ -113,11 +113,12 @@ function TutorialCards({ completedLessons, startLesson }: { completedLessons: st
 function CaseCards({ mode, history, startCase }: { mode: Mode; history: ReturnType<typeof useGame.getState>['history']; startCase: ReturnType<typeof useGame.getState>['startCase'] }) {
   const [query,setQuery]=useState('')
   const [category,setCategory]=useState('ทั้งหมด')
-  const categories=['ทั้งหมด',...new Set(cases.flatMap(item=>item.tag.split(' · ')))]
-  const visible=cases.filter(item=>(category==='ทั้งหมด'||item.tag.includes(category))&&`${item.title} ${item.profile} ${item.tag}`.toLowerCase().includes(query.toLowerCase()))
+  const levelCases=cases.filter(item=>item.difficulty===mode)
+  const categories=['ทั้งหมด',...new Set(levelCases.flatMap(item=>item.tag.split(' · ')))]
+  const visible=levelCases.filter(item=>(!categories.includes(category)||category==='ทั้งหมด'||item.tag.includes(category))&&`${item.title} ${item.profile} ${item.tag}`.toLowerCase().includes(query.toLowerCase()))
   return <>
     <div className="mb-4 flex items-end justify-between">
-      <div><div className="section-kicker">Real-world scenarios · {cases.length} cases</div><h2 className="text-2xl font-black tracking-tight">{th.home.cases}</h2></div>
+      <div><div className="section-kicker">Real-world scenarios · {levelCases.length} cases</div><h2 className="text-2xl font-black tracking-tight">{th.home.cases}</h2></div>
       <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-[10px] font-bold text-orange-700 dark:border-orange-800 dark:bg-orange-950 dark:text-orange-300">โหมด {th.modes[mode]}</span>
     </div>
     <div className="mb-5 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/70 bg-white/55 p-2.5 backdrop-blur dark:border-slate-700 dark:bg-slate-900/50">
@@ -128,7 +129,7 @@ function CaseCards({ mode, history, startCase }: { mode: Mode; history: ReturnTy
       {visible.map((item, index) => {
         const scores = history.filter(h => h.caseId === item.id && h.mode === mode).map(h => h.score)
         const best = scores.length ? Math.max(...scores) : null
-        return <button key={item.id} onClick={() => startCase(item.id, mode, mode === 'easy' ? skeleton() : mode === 'medium' ? mediumStart() : [])} className="card card-lift group relative overflow-hidden p-6 text-left hover:border-orange-300 dark:hover:border-orange-700">
+        return <button key={item.id} onClick={() => startCase(item.id, mode, item.modelLayout==='network'?(mode==='easy'?skeleton():mode==='medium'?mediumStart():[]):[])} className="card card-lift group relative overflow-hidden p-6 text-left hover:border-orange-300 dark:hover:border-orange-700">
           <div className={`absolute right-0 top-0 h-28 w-28 rounded-bl-[80px] opacity-[.08] ${index % 3 === 0 ? 'bg-orange-500' : index % 3 === 1 ? 'bg-violet-500' : 'bg-sky-500'}`}/>
           <div className="relative mb-4 flex items-center justify-between">
             <span className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-[10px] font-bold text-orange-700 dark:border-orange-800 dark:bg-orange-950 dark:text-orange-300">{item.tag}</span>
