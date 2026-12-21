@@ -14,7 +14,7 @@ npm run dev
 ## เนื้อหา
 
 - Tutorial 3 บท: static website, single web server, high availability
-- เคสลูกค้า 20 เคส แบ่งระดับตามความซับซ้อนของโจทย์จริง ครอบคลุมเว็บพื้นฐาน, database, first call, on-prem, hybrid, migration, networking, containers, analytics, security, DR, IoT, PDPA และ serverless
+- เคสลูกค้า 21 เคส แบ่งระดับตามความซับซ้อนของโจทย์จริง ครอบคลุมเว็บพื้นฐาน, Docker บน EC2, database, first call, on-prem, hybrid, migration, networking, containers, analytics, security, DR, IoT, PDPA และ serverless
 - React Flow canvas, nested AWS groups, properties, undo/redo, autosave, JSON import/export และ PNG export
 - deterministic scoring พร้อม severity, feedback, CIDR checks และเฉลยเทียบสองฝั่ง
 - dark mode และ history เก็บใน `localStorage`

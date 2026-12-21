@@ -19,16 +19,17 @@ import { mediaProcessing } from './media-processing'
 import { basicWebDb } from './basic-web-db'
 import { staticSiteBasic } from './static-site-basic'
 import { databaseSeparationBasic } from './database-separation-basic'
+import { dockerEc2Rds } from './docker-ec2-rds'
 
 const rawCases:CaseSpec[]=[
  basicWebDb,staticSiteBasic,databaseSeparationBasic,
- flashSale,serverlessStartup,partnerApiB2b,mediaProcessing,containerPlatform,
+ flashSale,serverlessStartup,partnerApiB2b,mediaProcessing,containerPlatform,dockerEc2Rds,
  windowsPdpa,vmwareMigration,hybridWebErp,adFilesHybrid,dataLakeModernization,insuranceDr,
  hybridFirstCall,networkHub,landingZoneGovernance,ransomwareRecovery,factoryIotHybrid,healthcarePdpa,
 ]
 const level:Record<string,Exclude<Mode,'tutorial'>>={
  'basic-web-db':'easy','static-site-basic':'easy','database-separation-basic':'easy',
- 'flash-sale':'medium','serverless-startup':'medium','partner-api-b2b':'medium','media-processing':'medium','container-platform':'medium',
+ 'flash-sale':'medium','serverless-startup':'medium','partner-api-b2b':'medium','media-processing':'medium','container-platform':'medium','docker-ec2-rds':'medium',
  'windows-pdpa':'hard','vmware-migration':'hard','hybrid-web-erp':'hard','ad-files-hybrid':'hard','data-lake-modernization':'hard','insurance-dr':'hard',
  'hybrid-first-call':'extreme','network-hub':'extreme','landing-zone-governance':'extreme','ransomware-recovery':'extreme','factory-iot-hybrid':'extreme','healthcare-pdpa':'extreme',
 }

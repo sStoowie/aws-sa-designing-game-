@@ -6,10 +6,10 @@ import { modeConfig } from '../data/modes'
 const known=new Set([...Object.keys(serviceById),...groups.map(g=>g.id)])
 
 describe('case catalog',()=>{
- it('contains 20 unique real-world cases split by complexity',()=>{
-  expect(cases).toHaveLength(20)
+ it('contains 21 unique real-world cases split by complexity',()=>{
+  expect(cases).toHaveLength(21)
   expect(new Set(cases.map(c=>c.id)).size).toBe(cases.length)
-  expect(Object.fromEntries(['easy','medium','hard','extreme'].map(level=>[level,cases.filter(c=>c.difficulty===level).length]))).toEqual({easy:3,medium:5,hard:6,extreme:6})
+  expect(Object.fromEntries(['easy','medium','hard','extreme'].map(level=>[level,cases.filter(c=>c.difficulty===level).length]))).toEqual({easy:3,medium:6,hard:6,extreme:6})
  })
  it('only references services available in the palette',()=>{
   for(const c of cases){

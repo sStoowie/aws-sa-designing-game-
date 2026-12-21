@@ -23,8 +23,9 @@ export function lesson2Start():DesignNode[]{
 }
 export function autoCidr(nodes:DesignNode[]):DesignNode[]{let pub=0,priv=0;return nodes.map(n=>{let cidr=n.data.cidr;if(n.data.serviceId==='vpc')cidr='10.0.0.0/16';if(n.data.serviceId==='publicSubnet')cidr=`10.0.${++pub}.0/24`;if(n.data.serviceId==='privateSubnet')cidr=`10.0.${10+(++priv)}.0/24`;return{...n,data:{...n.data,cidr}}})}
 export function modelDiagram(services:string[],links:[string,string,string?][],layout:'none'|'network'|'hybrid'='network'):{nodes:DesignNode[];edges:DesignEdge[]}{
+ const dockerOnEc2=services.includes('ecr')&&services.includes('ec2'),serviceLabel=(id:string)=>id==='ec2'&&dockerOnEc2?'EC2 · Docker':serviceById[id]?.name||id
  if(layout==='none'){
-  const nodes=services.map((id,i)=>node(id,100+(i%4)*190,110+Math.floor(i/4)*145,undefined,serviceById[id]?.name||id))
+  const nodes=services.map((id,i)=>node(id,100+(i%4)*190,110+Math.floor(i/4)*145,undefined,serviceLabel(id)))
   return{nodes,edges:modelEdges(nodes,links)}
  }
  const region=group('region',250,80,1050,700,undefined,th.groupLabels.region),vpc=group('vpc',35,55,960,590,region.id,th.groupLabels.vpc)
@@ -34,7 +35,7 @@ export function modelDiagram(services:string[],links:[string,string,string?][],l
  const base=[region,vpc,aza,azb,puba,pria,pubb,prib],actors:string[]=['users','mobile','admin','internet'],workloads=new Set(['ec2','ecs','eks','fargate','rds','aurora','elasticache']),entries=new Set(['alb','nlb','nat'])
  let actor=0,global=0,entry=0,work=0
  const nodes=[...base,...services.map(id=>{
-  const label=serviceById[id]?.name||id
+  const label=serviceLabel(id)
   if(id==='onprem')return group('onprem',20,160,185,130,undefined,'Corporate data center')
   if(actors.includes(id))return node(id,45,130+(actor++)*120,undefined,label)
   if(id==='igw')return node(id,425,4,vpc.id,label)
