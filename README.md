@@ -17,6 +17,7 @@ npm run dev
 - เคสลูกค้า 21 เคส แบ่งระดับตามความซับซ้อนของโจทย์จริง ครอบคลุมเว็บพื้นฐาน, Docker บน EC2, database, first call, on-prem, hybrid, migration, networking, containers, analytics, security, DR, IoT, PDPA และ serverless
 - React Flow canvas, nested AWS groups, properties, undo/redo, autosave, JSON import/export และ PNG export
 - deterministic scoring พร้อม severity, feedback, CIDR checks และเฉลยเทียบสองฝั่ง
+- กติกา placement และเส้นเชื่อมอิงเอกสาร AWS ใน `docs/architecture-standards.md`
 - dark mode และ history เก็บใน `localStorage`
 
 ## AWS Architecture Icons

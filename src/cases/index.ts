@@ -33,6 +33,11 @@ const level:Record<string,Exclude<Mode,'tutorial'>>={
  'windows-pdpa':'hard','vmware-migration':'hard','hybrid-web-erp':'hard','ad-files-hybrid':'hard','data-lake-modernization':'hard','insurance-dr':'hard',
  'hybrid-first-call':'extreme','network-hub':'extreme','landing-zone-governance':'extreme','ransomware-recovery':'extreme','factory-iot-hybrid':'extreme','healthcare-pdpa':'extreme',
 }
+const placement:Record<string,CaseSpec['placementProfile']>={
+ 'basic-web-db':'internet-alb-private-app','database-separation-basic':'public-ec2-private-db','docker-ec2-rds':'internet-alb-private-app',
+ 'flash-sale':'internet-alb-private-app','container-platform':'internet-alb-private-app','windows-pdpa':'internet-alb-private-app','hybrid-web-erp':'internet-alb-private-app','insurance-dr':'internet-alb-private-app','healthcare-pdpa':'private-workloads',
+ 'vmware-migration':'private-workloads','ad-files-hybrid':'private-workloads','hybrid-first-call':'private-workloads','ransomware-recovery':'private-workloads',
+}
 const networkServices=new Set(['alb','nlb','ec2','ecs','eks','rds','aurora','elasticache','nat','igw','vpn','directConnect','transitGateway'])
-export const cases:CaseSpec[]=rawCases.map(item=>({...item,difficulty:item.difficulty??level[item.id],modelLayout:item.modelLayout??(item.modelServices.includes('onprem')?'hybrid':item.modelServices.some(id=>networkServices.has(id))?'network':'none')}))
+export const cases:CaseSpec[]=rawCases.map(item=>({...item,difficulty:item.difficulty??level[item.id],placementProfile:item.placementProfile??placement[item.id]??'none',modelLayout:item.id==='insurance-dr'?'multi-region':item.id==='network-hub'?'hub':item.modelLayout??(item.modelServices.includes('onprem')?'hybrid':item.modelServices.some(id=>networkServices.has(id))?'network':'none')}))
 export const caseById=Object.fromEntries(cases.map(c=>[c.id,c]))

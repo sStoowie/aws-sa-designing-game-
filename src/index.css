@@ -192,6 +192,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .node-cidr { margin-top: 1px; font-size: 9px; color: #64748b; }
 .flow-handle { width: 7px !important; height: 7px !important; opacity: 0; transition: opacity .16s ease, transform .16s ease; }
 .aws-service-node:hover .flow-handle, .react-flow__node.selected .flow-handle { opacity: 1; }
+.group-flow-handle { width: 8px !important; height: 8px !important; opacity: 0; transition: opacity .16s ease; }
+.react-flow__node-groupNode:hover .group-flow-handle, .react-flow__node-groupNode.selected .group-flow-handle { opacity: 1; }
 .react-flow__node.selected > .service-node { border-color: rgba(249,115,22,.8); background: rgba(255,247,237,.75); box-shadow: 0 0 0 3px rgba(251,146,60,.2), 0 10px 24px rgba(15,23,42,.1); }
 .dark .react-flow__node.selected > .service-node { background: rgba(67,35,16,.52); }
 .group-title { display: inline-flex; align-items: center; gap: 7px; margin: 6px; padding: 4px 8px; border-radius: 7px; background: rgba(255,255,255,.82); box-shadow: 0 2px 6px rgba(15,23,42,.06); color: #1e293b; font-size: 11px; font-weight: 750; backdrop-filter: blur(6px); }

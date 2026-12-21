@@ -12,7 +12,7 @@ export function Feedback({result,spec,nodes,edges,onRetry,onSolution,onHome}:{re
 
 export function Solution({spec,playerNodes,playerEdges,onClose}:{spec:CaseSpec;playerNodes:DesignNode[];playerEdges:DesignEdge[];onClose:()=>void}){
  const [compare,setCompare]=useState(false)
- const model=useMemo(()=>modelDiagram(spec.modelServices,spec.modelEdges,spec.modelLayout),[spec.id])
+ const model=useMemo(()=>modelDiagram(spec.modelServices,spec.modelEdges,spec.modelLayout,spec.placementProfile),[spec.id])
  const expected=new Set(spec.modelServices),actual=new Set(playerNodes.map(n=>n.data.serviceId))
  const pnodes=useMemo(()=>playerNodes.map(n=>!expected.has(n.data.serviceId)&&!['cloud','region','vpc','az','publicSubnet','privateSubnet','asg','sg'].includes(n.data.serviceId)?{...n,style:{...n.style,boxShadow:'0 0 0 5px #facc15'}}:n),[playerNodes,spec.id])
  const mnodes=useMemo(()=>model.nodes.map(n=>!actual.has(n.data.serviceId)?{...n,style:{...n.style,boxShadow:'0 0 0 5px #ef4444'}}:n),[model,playerNodes])
@@ -23,5 +23,5 @@ export function Solution({spec,playerNodes,playerEdges,onClose}:{spec:CaseSpec;p
 }
 
 function Diagram({title,nodes,edges}:{title:string;nodes:DesignNode[];edges:DesignEdge[]}){
- return <div className="relative min-h-0 overflow-hidden rounded-2xl border border-white/20 bg-slate-50 shadow-2xl dark:bg-slate-950"><div className="absolute left-3 top-3 z-10 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow">{title}</div><ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{padding:.12,maxZoom:1.1}} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} proOptions={{hideAttribution:true}}><Background/><Controls showInteractive={false}/></ReactFlow></div>
+ return <div className="relative min-h-0 overflow-hidden rounded-2xl border border-white/20 bg-slate-50 shadow-2xl dark:bg-slate-950"><div className="absolute left-3 top-3 z-10 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow">{title}</div><div className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-lg border bg-white/90 p-2 text-[9px] leading-4 shadow"><b>ชนิดเส้น</b><div>→ request</div><div className="text-sky-600">-- DNS</div><div className="text-violet-600">··· association</div><div className="text-orange-600">-- network</div><div className="text-slate-500">-- replication / backup</div></div><ReactFlow nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{padding:.12,maxZoom:1.1}} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} proOptions={{hideAttribution:true}}><Background/><Controls showInteractive={false}/></ReactFlow></div>
 }

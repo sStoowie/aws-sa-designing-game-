@@ -5,7 +5,7 @@ export const dockerEc2Rds:CaseSpec={
  profile:'ทีมมีเว็บที่แพ็กเป็น Docker image แล้ว แต่ยังไม่พร้อมใช้ ECS หรือ Kubernetes ต้องการรันบน EC2 แบบเข้าใจง่าย',
  pains:['ตอนนี้ container และ MySQL อยู่เครื่องเดียวกัน','deploy image ใหม่ต้องหยุดเว็บ','ไม่ต้องการเปิด EC2 หรือ database ให้ Internet เข้าตรง'],
  specs:['ผู้ใช้พร้อมกัน 800 คน','Docker image 1.5 GB','MySQL 350 GB','ต้องรองรับ EC2 เสียหนึ่งเครื่อง','ทีมถนัด EC2 และ Docker Compose'],
- unknowns:['CPU/RAM ที่ container ใช้จริง','วิธีจัดการ session ระหว่าง EC2','migration window ของ MySQL'],
+ unknowns:['CPU/RAM ที่ container ใช้จริง','วิธีจัดการ session ระหว่าง EC2','migration window ของ MySQL','จะใช้ NAT หรือ ECR/S3 VPC endpoints สำหรับ image pull'],
  rules:{
   requiredServices:[
    {service:'alb',points:1.5,reason:'เป็น public entry และกระจาย traffic ไป EC2'},
@@ -21,7 +21,7 @@ export const dockerEc2Rds:CaseSpec={
   requiredEdges:[
    {from:'users',to:'alb',points:.7,reason:'ผู้ใช้เข้าผ่าน public ALB'},
    {from:'alb',to:'ec2',points:1,reason:'ALB ส่ง traffic เข้า Docker hosts'},
-   {from:'ecr',to:'ec2',points:.7,reason:'EC2 pull Docker image จาก registry'},
+   {from:'ec2',to:'ecr',points:.7,relation:'imagePull',reason:'EC2 เป็นฝ่าย pull Docker image จาก ECR'},{from:'ec2',to:'nat',points:.4,relation:'network',reason:'private EC2 ออกไป ECR/updates ผ่าน NAT'},{from:'nat',to:'igw',points:.3,relation:'network',reason:'NAT route ออกผ่าน IGW'},
    {from:'ec2',to:'rds',points:1,reason:'container ติดต่อ MySQL แบบ private'}
   ],
   propertyRules:[
@@ -32,7 +32,7 @@ export const dockerEc2Rds:CaseSpec={
   justified:['users','igw','nat','alb','ec2','ecr','rds','region','vpc','az','publicSubnet','privateSubnet','asg','sg']
  },
  modelServices:['users','igw','nat','alb','ecr','ec2','ec2','rds'],
- modelEdges:[['users','alb','HTTPS 443'],['alb','ec2','Docker web AZ a'],['alb','ec2','Docker web AZ b'],['ecr','ec2','docker pull'],['ecr','ec2','docker pull'],['ec2','rds','MySQL 3306'],['ec2','rds','MySQL 3306']],
+ modelEdges:[['users','alb','HTTPS 443'],['alb','ec2','Docker web AZ a'],['alb','ec2','Docker web AZ b'],['ec2','ecr','docker pull','imagePull'],['ec2','ecr','docker pull','imagePull'],['ec2','nat','outbound','network'],['nat','igw','Internet egress','network'],['ec2','rds','MySQL 3306'],['ec2','rds','MySQL 3306']],
  hints:['ALB และ NAT อยู่ Public subnet','EC2 ที่รัน Docker และ RDS อยู่ Private subnet','NAT ใช้สำหรับขาออก ไม่ใช่ทางที่ผู้ใช้เข้าเว็บ'],
  twist:['ทีมยืนยันว่าจะยังไม่ใช้ ECS หรือ EKS ใน Phase แรก']
 }

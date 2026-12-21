@@ -40,6 +40,10 @@ export function GroupNode({ data, selected }: NodeProps<DesignNode>) {
   const icon = groupIcons[data.serviceId]
   return <div className={`h-full w-full rounded-md group-${data.serviceId}`}>
     <NodeResizer isVisible={selected} minWidth={180} minHeight={100}/>
+    <Handle type="target" position={Position.Top} id="group-t-top" className="group-flow-handle !bg-sky-500"/>
+    <Handle type="source" position={Position.Right} id="group-s-right" className="group-flow-handle !bg-orange-500"/>
+    <Handle type="source" position={Position.Bottom} id="group-s-bottom" className="group-flow-handle !bg-orange-500"/>
+    <Handle type="target" position={Position.Left} id="group-t-left" className="group-flow-handle !bg-sky-500"/>
     <div className="group-title pointer-events-none">
       {icon && <img src={icon} className="h-5 w-5" alt=""/>}
       <span>{data.label}{data.cidr ? ` · ${data.cidr}` : ''}</span>

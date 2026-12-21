@@ -53,6 +53,7 @@ export const iconMap: Record<string,string> = {
   "stepFunctions": "/aws-icons/services/Arch_AWS-Step-Functions_64.svg",
   "mq": "/aws-icons/services/Arch_Amazon-MQ_64.svg",
   "iotCore": "/aws-icons/services/Arch_AWS-IoT-Core_64.svg",
+  "iotGreengrass": "/aws-icons/services/Arch_AWS-IoT-Greengrass_64.svg",
   "athena": "/aws-icons/services/Arch_Amazon-Athena_64.svg",
   "glue": "/aws-icons/services/Arch_AWS-Glue_64.svg",
   "kinesis": "/aws-icons/services/Arch_Amazon-Kinesis_64.svg",

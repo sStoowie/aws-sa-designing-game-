@@ -11,7 +11,7 @@ export const th = {
   timer:{remaining:'เหลือเวลา',up:'หมดเวลา ระบบจะตรวจดีไซน์ที่มีอยู่'},
   severity:{Critical:'Critical',Major:'Major',Minor:'Minor'},
   tips:{multiAz:'Multi-AZ = มีดาต้าเบสสำรองอีกที่ ถ้าที่หลักพังจะสลับไปเอง',vpc:'VPC = เครือข่ายส่วนตัวของเราใน AWS',asg:'ASG = เพิ่มหรือลดจำนวนเซิร์ฟเวอร์ให้อัตโนมัติ',rto:'RTO = ยอมให้ระบบล่มได้นานเท่าไร',rpo:'RPO = ยอมให้ข้อมูลล่าสุดหายได้กี่นาที'},
-  toast:{saved:'เซฟอัตโนมัติแล้ว',imported:'Import สำเร็จ',badFile:'ไฟล์นี้ใช้ไม่ได้',confirmClear:'ล้าง canvas ทั้งหมดหรือไม่?',edgeLabel:'ชื่อเส้น เช่น HTTPS 443',edgeStyle:'ชนิดเส้น: request / replication / management',nodeLabel:'ชื่อที่แสดง'},
+  toast:{saved:'เซฟอัตโนมัติแล้ว',imported:'Import สำเร็จ',badFile:'ไฟล์นี้ใช้ไม่ได้',confirmClear:'ล้าง canvas ทั้งหมดหรือไม่?',edgeLabel:'ชื่อเส้น เช่น HTTPS 443',edgeStyle:'ชนิดเส้น: request / dns / association / network / imagePull / replication / backup / management',nodeLabel:'ชื่อที่แสดง'},
   history:{title:'ประวัติการเล่น',empty:'ยังไม่มีประวัติ ลองเล่นเคสแรกก่อน',date:'วันที่',case:'เคส',mode:'โหมด',time:'เวลาที่ใช้',best:'ดีที่สุด'},
   groupLabels:{cloud:'AWS Cloud',region:'Asia Pacific (Thailand) ap-southeast-7',vpc:'VPC',az:'Availability Zone',publicSubnet:'Public subnet',privateSubnet:'Private subnet',asg:'Auto Scaling group',sg:'Security group',onprem:'Corporate data center'},
 } as const
